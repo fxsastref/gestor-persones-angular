@@ -1,4 +1,6 @@
-# GestioPersones
+# gestor-persones-angular
+Tutorial per fer amb Angular un exemple molt bàsic amb una classe i un manteniment web
+
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.1.3.
 
