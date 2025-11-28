@@ -1,11 +1,10 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-
+import { GestorPersonesComponent } from './components/gestor-persones/gestor-persones.component';
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  standalone: true,
+  imports: [GestorPersonesComponent],
+  template: '<app-gestor-persones></app-gestor-persones>'
 })
 export class AppComponent {
   title = 'gestio-persones';

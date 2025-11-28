@@ -1,0 +1,86 @@
+<div class="contenidor">
+  <h1>Gestor de Persones</h1>
+
+  <!-- Formulari -->
+  <div class="formulari">
+    <h2>Afegir Nova Persona</h2>
+    <form (ngSubmit)="agregarPersona()">
+      <!-- Camp Nom -->
+      <div class="form-group">
+        <label for="nom">Nom:</label>
+        <input
+          type="text"
+          id="nom"
+          placeholder="Introdueix el nom"
+          [(ngModel)]="novaPersona.nom"
+          name="nom"
+          required
+        />
+      </div>
+
+      <!-- Camp Edat -->
+      <div class="form-group">
+        <label for="edat">Edat:</label>
+        <input
+          type="number"
+          id="edat"
+          placeholder="Introdueix l'edat"
+          [(ngModel)]="novaPersona.edat"
+          name="edat"
+          required
+        />
+      </div>
+
+      <!-- Camp Email -->
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="Introdueix l'email"
+          [(ngModel)]="novaPersona.email"
+          name="email"
+          required
+        />
+      </div>
+
+      <!-- Botó d'enviament -->
+      <button type="submit" class="btn-submit">Afegir Persona</button>
+    </form>
+  </div>
+
+  <!-- Llista de persones -->
+  <div class="llista" *ngIf="persones.length > 0">
+    <h2>Persones Registrades ({{ persones.length }})</h2>
+    <table>
+      <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Edat</th>
+        <th>Email</th>
+        <th>Accions</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let persona of persones; let i = index">
+        <td>{{ persona.nom }}</td>
+        <td>{{ persona.edat }}</td>
+        <td>{{ persona.email }}</td>
+        <td>
+          <button
+            class="btn-eliminar"
+            (click)="eliminarPersona(i)"
+          >
+            Eliminar
+          </button>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Missatge quan no hi ha persones -->
+  <div class="missatge-buit" *ngIf="persones.length === 0">
+    <p>No hi ha persones registrades. Crea una nova!</p>
+  </div>
+</div>
